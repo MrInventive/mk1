@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+    ╔═══════════════════════════════════════════════════════════════╗
+    ║  CLOUD'S SERVICE SITE v2.2 (hardened)                        ║
+    ║  Theme: Astronomical / Wireframe Globe / Natural Philosophy   ║
+    ║  Inspired by: Celestial diagrams, orbital mechanics,          ║
+    ║               stippled engravings, wireframe geometry         ║
+    ╚═══════════════════════════════════════════════════════════════╝
+    -->
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventing... | Systems Design & Natural Philosophy</title>
+    
+    <!-- Security Headers -->
+    <meta http-equiv="Content-Security-Policy" 
+          content="default-src 'self'; 
+                   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; 
+                   font-src https://fonts.gstatic.com; 
+                   script-src 'self' 'unsafe-inline'; 
+                   img-src 'self' data:; 
+                   connect-src 'self';
+                   frame-src 'none';
+                   object-src 'none';
+                   base-uri 'self';">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=()">
+    
+    <!-- Google Fonts - refined, classical choices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+    /*
+    ══════════════════════════════════════════════════════════════
+    COLOR PALETTE - Derived from the stippled globe image
+    ══════════════════════════════════════════════════════════════
+    Warm cream/sepia tones against deep black
+    */
+    :root {
+        --cream: #e8dcc4;
+        --cream-light: #f5efe3;
+        --cream-dark: #c4b69c;
+        --sepia: #a89070;
+        --gold: #d4a853;
+        --void: #0a0a08;
+        --void-soft: #141410;
+        --line-color: rgba(232, 220, 196, 0.3);
+        --line-bright: rgba(232, 220, 196, 0.7);
+        
+        --font-display: 'Cormorant Garamond', serif;
+        --font-mono: 'JetBrains Mono', monospace;
+    }
+    
+    /*
+    ══════════════════════════════════════════════════════════════
+    RESET & BASE
+    ══════════════════════════════════════════════════════════════
+    */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    body {
+        font-family: var(--font-mono);
+        background: var(--void);
+        color: var(--cream);
+        min-height: 100vh;
+        overflow-x: hidden;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+    
+    /*
+    ══════════════════════════════════════════════════════════════
+    STIPPLED GRAIN TEXTURE OVERLAY
+    ══════════════════════════════════════════════════════════════
+    Heavy stippled grain like the wireframe globe engraving
+    */
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1000;
+        opacity: 0.15;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* Secondary grain layer for depth */
+    body::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 999;
+        opacity: 0.08;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='stipple'%3E%3CfeTurbulence type='turbulence' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23stipple)'/%3E%3C/svg%3E");
+        mix-blend-mode: overlay;
+    }
+    
+    /*
+    ══════════════════════════════════════════════════════════════
+    FLOATING SIDE NAVIGATION
+    ══════════════════════════════════════════════════════════════
+    */
+    .side-nav {
+        position: fixed;
+        left: 2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .side-nav-btn {
+        width: 50px;
+        height: 50px;
+        border: 1px solid var(--line-color);
+        background: rgba(10, 10, 8, 0.8);
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        color: var(--cream-dark);
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+        position: relative;
+        border-radius: 10px;
+    }
+    
+    .side-nav-btn:hover {
+        border-color: var(--cream);
+        color: var(--cream);
+        background: rgba(10, 10, 8, 0.95);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    
+    /* Tooltip label on hover */
+    .side-nav-btn::after {
+        content: attr(data-label);
+        position: absolute;
+        left: 60px;
+        white-space: nowrap;
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        color: var(--cream);
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: all 0.3s ease;
+        pointer-events: none;
+    }
+    
+    .side-nav-btn:hover::after {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    
+    /* Icons inside buttons */
+    .side-nav-btn svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        stroke-width: 1;
+        fill: none;
+    }
+    
+    /* Equation symbols in nav buttons */
+    .eq-symbol {
+        font-family: 'Times New Roman', serif;
+        font-size: 0.75rem;
+        font-style: italic;
+        letter-spacing: 0;
+    }
+    
+    /*
+    ══════════════════════════════════════════════════════════════
+    EMF STATUS BAR - Ultra Compact Design
+    ══════════════════════════════════════════════════════════════
+    */
+    .emf-status-bar {
+        position: fixed;
+        bottom: 1rem;
+        right: 1rem;
+        width: 140px;
+        background: rgba(10, 10, 8, 0.85);
+        border: 1px solid var(--line-color);
+        padding: 0.4rem 0.5rem;
+        z-index: 100;
+        backdrop-filter: blur(10px);
+        font-family: var(--font-mono);
+        border-radius: 10px;
+    }
+    
+    .emf-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.25rem;
+    }
+    
+    .emf-title {
+        font-size: 0.4rem;
+        letter-spacing: 0.1em;
+        color: var(--sepia);
+    }
+    
+    .emf-value {
+        font-size: 0.75rem;
+        color: var(--cream);
+        font-weight: 300;
+        font-family: var(--font-mono);
+        transition: color 0.3s ease;
+    }
+    
+    /* Color states for EMF value */
+    .emf-value.level-0 { color: #666; }
+    .emf-value.level-1 { color: #e74c3c; }
+    .emf-value.level-2 { color: #e67e22; }
+    .emf-value.level-3 { color: #f1c40f; }
+    .emf-value.level-4 { color: #2ecc71; }
+    .emf-value.level-5 { color: #3498db; }
+    
+    .emf-bar-container {
+        width: 100%;
+        height: 2px;
+        background: var(--void-soft);
+        border: 1px solid rgba(232, 220, 196, 0.15);
+        margin-bottom: 0.25rem;
+        overflow: hidden;
+    }
+    
+    .emf-bar {
+        height: 100%;
+        width: 0%;
+        transition: width 0.1s ease-out, background 0.3s ease;
+    }
+    
+    .emf-bar.level-0 { background: #444; }
+    .emf-bar.level-1 { background: linear-gradient(90deg, #e74c3c, #c0392b); }
+    .emf-bar.level-2 { background: linear-gradient(90deg, #e67e22, #d35400); }
+    .emf-bar.level-3 { background: linear-gradient(90deg, #f1c40f, #f39c12); }
+    .emf-bar.level-4 { background: linear-gradient(90deg, #2ecc71, #27ae60); }
+    .emf-bar.level-5 { background: linear-gradient(90deg, #3498db, #2980b9); }
+    
+    .emf-equation {
+        font-family: 'Times New Roman', serif;
+        font-style: italic;
+        font-size: 0.55rem;
+        color: var(--cream-dark);
+        text-align: center;
+        padding: 0.2rem 0;
+        border-top: 1px solid rgba(232, 220, 196, 0.1);
+    }
+    
+    .emf-variables {
+        display: none; /* Hidden for ultra-compact */
+    }
+    
+    @media (max-width: 768px) {
+        .emf-status-bar {
+            bottom: 0.5rem;
+            right: 0.5rem;
+            width: 120px;
+            padding: 0.3rem 0.4rem;
+        }
+        
+        .emf-value {
+            font-size: 0.65rem;
+        }
+        
+        .emf-equation {
+            font-size: 0.5rem;
+        }
+    }
+    
+    /*
+    ══════════════════════════════════════════════════════════════
+    FLUX LINES - Exact Bubble Chamber Replica
+    ══════════════════════════════════════════════════════════════
+    */
+    .flux-perimeter {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 50;
+        overflow: hidden;
+    }
+    
+    .flux-svg {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+    }
+    
+    /* Measurement scale lines on left - exactly like the photo */
+    .flux-measure {
+        stroke: var(--cream);
+        stroke-width: 0.3;
+        opacity: 0.12;
+        transition: opacity 0.5s ease;
+    }
+    
+    .flux-measure-tick {
+        stroke: var(--cream);
+        stroke-width: 0.4;
+        opacity: 0.15;
+        transition: opacity 0.5s ease;
+    }
+    
+    .flux-measure-text {
+        fill: var(--cream);
+        font-family: var(--font-mono);
+        font-size: 2.5px;
+        opacity: 0.18;
+        transition: opacity 0.5s ease;
+    }
+    
+    /* Diagonal particle tracks */
+    .flux-track-main {
+        fill: none;
+        stroke: var(--cream);
+        stroke-width: 0.15;
+        opacity: 0.1;
+        transition: opacity 0.5s ease;
+    }
+    
+    .flux-track-bent {
+        fill: none;
+        stroke: var(--cream);
+        stroke-width: 0.2;
+        opacity: 0.12;
+        transition: opacity 0.5s ease;
+    }
+    
+    .flux-spiral-large {
+        fill: none;
+        stroke: var(--cream);
+        stroke-width: 0.15;
+        opacity: 0.1;
+        transition: opacity 0.5s ease;
+    }
+    
+    .flux-spiral-tight {
+        fill: none;
+        stroke: var(--cream);
+        stroke-width: 0.12;
+        opacity: 0.08;
+        transition: opacity 0.5s ease;
+    }
+    
+    .flux-dot {
+        fill: var(--cream);
+        opacity: 0.12;
+        transition: opacity 0.5s ease;
+    }
+    
+    .flux-scratch {
+        stroke: var(--cream);
+        stroke-width: 0.08;
+        opacity: 0.05;
+        transition: opacity 0.5s ease;
+    }
+    
+    /* Active state when mouse moves */
+    .flux-active .flux-measure,
+    .flux-active .flux-measure-tick { opacity: 0.25; }
+    .flux-active .flux-measure-text { opacity: 0.35; }
+    .flux-active .flux-track-main { opacity: 0.22; }
+    .flux-active .flux-track-bent { opacity: 0.28; }
+    .flux-active .flux-spiral-large { opacity: 0.2; }
+    .flux-active .flux-spiral-tight { opacity: 0.18; }
+    .flux-active .flux-dot { opacity: 0.3; }
+    .flux-active .flux-scratch { opacity: 0.1; }
+    
+    @media (max-width: 768px) {
+        .side-nav {
+            left: 1rem;
+            gap: 0.8rem;
+        }
+        
+        .side-nav-btn {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .side-nav-btn::after {
+            display: none;
+        }
+    }
+    
+    /*
+    ══════════════════════════════════════════════════════════════
+    HERO SECTION
+    ══════════════════════════════════════════════════════════════
+    */
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero-geometry {
+        position: absolute;
+        width: 80vmin;
+        height: 80vmin;
+        opacity: 0.15;
+    }
+    
+    .hero-geometry svg {
+        width: 100%;
+        height: 100%;
+        animation: slowRotate 120s linear infinite;
+    }
+    
+    @keyframes slowRotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    
+    .orbital-system {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .orbit {
+        position: absolute;
+        border: 1px solid var(--line-color);
+        border-radius: 50%;
+        animation: orbitPulse 8s ease-in-out infinite;
+    }
+    
+    .orbit:nth-child(1) { width: 30vmin; height: 30vmin; animation-delay: 0s; }
+    .orbit:nth-child(2) { width: 50vmin; height: 50vmin; animation-delay: 1s; transform: rotate(30deg); }
+    .orbit:nth-child(3) { width: 70vmin; height: 70vmin; animation-delay: 2s; transform: rotate(-15deg); }
+    .orbit:nth-child(4) { width: 90vmin; height: 90vmin; animation-delay: 3s; border-style: dashed; }
+    
+    @keyframes orbitPulse {
+        0%, 100% { opacity: 0.2; }
+        50% { opacity: 0.5; }
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        padding: 2rem;
+    }
+    
+    .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(3rem, 10vw, 7rem);
+        font-weight: 400;
+        font-style: italic;
+        letter-spacing: 0.1em;
+        color: var(--cream);
+        position: relative;
+    }
+    
+    .hero-subtitle {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.5em;
+        color: var(--sepia);
+        margin-top: 1rem;
+        text-transform: uppercase;
+    }
+    
+    .hero-line {
+        width: 60px;
+        height: 1px;
+        background: var(--cream-dark);
+        margin: 2rem auto;
+    }
+    
+    .hero-philosophy {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: 1.1rem;
+        color: var(--cream-dark);
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    /*
+    ══════════════════════════════════════════════════════════════
+    SECTION STYLING
+    ══════════════════════════════════════════════════════════════
+    */
+    section {
+        padding: 8rem 4rem;
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+    }
+    
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+    
+    .section-number {
+        font-family: var(--font-display);
+        font-size: 4rem;
+        color: var(--void);
+        -webkit-text-stroke: 1px var(--cream-dark);
+        opacity: 0.5;
+    }
+    
+    .section-title {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        font-weight: 400;
+        letter-spacing: 0.2em;
+    }
+    
+    .section-line {
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, var(--line-bright), transparent);
+    }
+    
+    /*
+    ══════════════════════════════════════════════════════════════
+    SYSTEMS GRID
+    ══════════════════════════════════════════════════════════════
+    */
+    .systems-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem;
+    }
+    
+    @media (max-width: 900px) {
+        .systems-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    .system-card {
+        position: relative;
+        padding: 3rem;
+        border: 1px solid var(--line-color);
+        transition: all 0.4s ease;
+        overflow: hidden;
+        border-radius: 12px;
+        background: transparent;
+    }
+    
+    .system-card:hover {
+        border-color: var(--cream-dark);
+        background: rgba(10, 10, 8, 0.95);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    }
+    
+    .system-icon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 1.5rem;
+        opacity: 0.7;
+    }
+    
+    .system-icon svg {
+        width: 100%;
+        height: 100%;
+        stroke: var(--cream);
+        stroke-width: 0.5;
+        fill: none;
+    }
+    
+    .system-card h3 {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 400;
+        letter-spacing: 0.15em;
+        margin-bottom: 1rem;
+        color: var(--cream);
+    }
+    
+    .system-card p {
+        color: var(--sepia);
+        font-size: 0.85rem;
+        line-height: 1.8;
+    }
+    
+    .system-tag {
+        display: inline-block;
+        margin-top: 1.5rem;
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        color: var(--cream-dark);
+        border: 1px solid var(--line-color);
+        padding: 0.4rem 0.8rem;
+    }
+    
+    /*
+    ══════════════════════════════════════════════════════════════
+    ABOUT / PHILOSOPHY SECTION
+    ══════════════════════════════════════════════════════════════
+    */
+    .philosophy-section {
+        display: grid;
+        grid-template-columns: 1fr 1px 1fr;
+        gap: 4rem;
+        align-items: start;
+    }
+    
+    @media (max-width: 900px) {
+        .philosophy-section {
+            grid-template-columns: 1fr;
+        }
+        .philosophy-divider {
+            display: none;
+        }
+    }
+    
+    .philosophy-divider {
+        background: linear-gradient(to bottom, transparent, var(--cream-dark), transparent);
+        height: 100%;
+    }
+    
+    .philosophy-text h3 {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        margin-bottom: 1.5rem;
+        color: var(--cream);
+    }
+    
+    .philosophy-text p {
+        color: var(--sepia);
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .philosophy-text em {
+        color: var(--cream);
+        font-style: normal;
+    }
+    
+    .coordinates {
+        margin-top: 3rem;
+    }
+    
+    .coordinate-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid var(--line-color);
+        font-size: 0.8rem;
+    }
+    
+    .coordinate-item::before {
+        content: '◇';
+        color: var(--cream-dark);
+        font-size: 0.6rem;
+    }
+    
+    .coordinate-label {
+        color: var(--sepia);
+        min-width: 120px;
+    }
+    
+    .coordinate-value {
+        color: var(--cream);
+        letter-spacing: 0.1em;
+    }
+    
+    /*
+    ══════════════════════════════════════════════════════════════
+    ASTRONOMICAL DIAGRAM (decorative)
+    ══════════════════════════════════════════════════════════════
+    */
+    .diagram-container {
+        position: relative;
+        width: 100%;
+        height: 300px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .diagram-globe {
+        width: 200px;
+        height: 200px;
+        border: 1px solid var(--cream-dark);
+        border-radius: 50%;
+        position: relative;
+        animation: gentlePulse 4s ease-in-out infinite;
+    }
+    
+    @keyframes gentlePulse {
+        0%, 100% { transform: scale(1); opacity: 0.6; }
+        50% { transform: scale(1.02); opacity: 0.8; }
+    }
+    
+    .diagram-globe::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--line-color);
+    }
+    
+    .diagram-globe::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: var(--line-color);
+    }
+    
+    .diagram-label {
+        position: absolute;
+        font-size: 0.6rem;
+        letter-spacing: 0.2em;
+        color: var(--sepia);
+        text-transform: uppercase;
+    }
+    
+    .diagram-label.top { top: 20px; }
+    .diagram-label.bottom { bottom: 20px; }
+    .diagram-label.left { left: 20px; }
+    .diagram-label.right { right: 20px; }
+
+    /*
+    ══════════════════════════════════════════════════════════════
+    TUTORING SECTION
+    ══════════════════════════════════════════════════════════════
+    */
+    .tutoring-layout {
+        display: grid;
+        grid-template-columns: 1fr 1px 1fr;
+        gap: 4rem;
+        align-items: start;
+    }
+
+    @media (max-width: 900px) {
+        .tutoring-layout {
+            grid-template-columns: 1fr;
+        }
+        .tutoring-divider {
+            display: none;
+        }
+    }
+
+    .tutoring-divider {
+        background: linear-gradient(to bottom, transparent, var(--cream-dark), transparent);
+        height: 100%;
+    }
+
+    .tutoring-offer h3 {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        margin-bottom: 1.5rem;
+        color: var(--cream);
+    }
+
+    .tutoring-offer p {
+        color: var(--sepia);
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        line-height: 1.8;
+    }
+
+    .tutoring-offer em {
+        color: var(--cream);
+        font-style: normal;
+    }
+
+    /* Subject list styled as coordinates */
+    .subject-list {
+        margin-top: 2rem;
+    }
+
+    .subject-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.7rem 0;
+        border-bottom: 1px solid var(--line-color);
+        font-size: 0.8rem;
+        color: var(--cream);
+        letter-spacing: 0.08em;
+    }
+
+    .subject-item::before {
+        content: '∫';
+        font-family: 'Times New Roman', serif;
+        font-style: italic;
+        color: var(--cream-dark);
+        font-size: 1rem;
+        min-width: 16px;
+        text-align: center;
+    }
+
+    .tutoring-cta {
+        margin-top: 2.5rem;
+        padding: 2rem;
+        border: 1px solid var(--line-color);
+        border-radius: 12px;
+        text-align: center;
+        transition: all 0.4s ease;
+    }
+
+    .tutoring-cta:hover {
+        border-color: var(--cream-dark);
+        background: rgba(10, 10, 8, 0.95);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .tutoring-cta .cta-label {
+        font-size: 0.6rem;
+        letter-spacing: 0.3em;
+        color: var(--sepia);
+        text-transform: uppercase;
+        margin-bottom: 0.8rem;
+    }
+
+    .tutoring-cta .cta-note {
+        font-size: 0.75rem;
+        color: var(--cream-dark);
+        margin-top: 1rem;
+        line-height: 1.6;
+    }
+
+    /*
+    ══════════════════════════════════════════════════════════════
+    CONTACT SECTION
+    ══════════════════════════════════════════════════════════════
+    */
+    .contact-section {
+        text-align: center;
+        padding: 10rem 4rem;
+        position: relative;
+    }
+    
+    .contact-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 1px;
+        height: 80px;
+        background: linear-gradient(to bottom, transparent, var(--cream-dark));
+    }
+    
+    .contact-question {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        margin-bottom: 1rem;
+    }
+    
+    .contact-subtext {
+        color: var(--sepia);
+        font-size: 0.85rem;
+        max-width: 500px;
+        margin: 0 auto 3rem;
+    }
+    
+    .contact-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+    }
+    
+    .btn {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
+        padding: 1rem 2.5rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    
+    .btn-primary {
+        background: var(--cream);
+        color: var(--void);
+        border: none;
+    }
+    
+    .btn-primary:hover {
+        background: var(--cream-light);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(232, 220, 196, 0.2);
+    }
+    
+    .btn-secondary {
+        background: transparent;
+        color: var(--cream);
+        border: 1px solid var(--cream-dark);
+    }
+    
+    .btn-secondary:hover {
+        border-color: var(--cream);
+        background: rgba(10, 10, 8, 0.95);
+    }
+
+    .btn-icon {
+        display: inline-block;
+        margin-right: 0.5rem;
+        font-style: normal;
+    }
+    
+    /*
+    ══════════════════════════════════════════════════════════════
+    FOOTER
+    ══════════════════════════════════════════════════════════════
+    */
+    footer {
+        text-align: center;
+        padding: 4rem;
+        border-top: 1px solid var(--line-color);
+    }
+    
+    .footer-logo {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        letter-spacing: 0.4em;
+        margin-bottom: 1rem;
+        color: var(--cream-dark);
+    }
+    
+    .footer-text {
+        font-size: 0.7rem;
+        color: var(--sepia);
+        letter-spacing: 0.1em;
+    }
+    
+    .footer-coords {
+        font-size: 0.65rem;
+        color: var(--cream-dark);
+        margin-top: 1rem;
+        letter-spacing: 0.15em;
+        opacity: 0.6;
+    }
+    
+    /*
+    ══════════════════════════════════════════════════════════════
+    SCROLL ANIMATIONS
+    ══════════════════════════════════════════════════════════════
+    */
+    .fade-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    /*
+    ══════════════════════════════════════════════════════════════
+    RESPONSIVE
+    ══════════════════════════════════════════════════════════════
+    */
+    @media (max-width: 768px) {
+        nav {
+            padding: 1.5rem 2rem;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .nav-links {
+            gap: 1.5rem;
+        }
+        
+        section {
+            padding: 4rem 2rem;
+        }
+        
+        .section-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .section-line {
+            width: 60px;
+            flex: none;
+        }
+        
+        .hero-title {
+            letter-spacing: 0.2em;
+            margin-left: 0.2em;
+        }
+    }
+    </style>
+</head>
+<body>
+    <!-- Floating Side Navigation with Maxwell/Faraday Symbols -->
+    <nav class="side-nav">
+        <a href="#hero" class="side-nav-btn" data-label="Home">
+            <span class="eq-symbol">∇·E</span>
+        </a>
+        <a href="#systems" class="side-nav-btn" data-label="Systems">
+            <span class="eq-symbol">∇×E</span>
+        </a>
+        <a href="#philosophy" class="side-nav-btn" data-label="Philosophy">
+            <span class="eq-symbol">∇×B</span>
+        </a>
+        <a href="#tutoring" class="side-nav-btn" data-label="Tutoring">
+            <span class="eq-symbol">∮</span>
+        </a>
+        <a href="#connect" class="side-nav-btn" data-label="Connect">
+            <span class="eq-symbol">ε</span>
+        </a>
+    </nav>
+    
+    <!-- EMF Status Bar -->
+    <div class="emf-status-bar">
+        <div class="emf-header">
+            <span class="emf-title">INDUCED EMF</span>
+            <span class="emf-value" id="emf-value">0.000 V</span>
+        </div>
+        <div class="emf-bar-container">
+            <div class="emf-bar" id="emf-bar"></div>
+        </div>
+        <div class="emf-equation" id="emf-equation">
+            ε = -dΦ/dt = 0.000 V
+        </div>
+        <div class="emf-variables" id="emf-variables">
+            <span>B = 1.0 T</span>
+            <span>ℓ = 0.10 m</span>
+            <span>v = 0.00 m/s</span>
+        </div>
+    </div>
+    
+    <!-- Flux lines - Exact Bubble Chamber Replica -->
+    <div class="flux-perimeter">
+        <svg class="flux-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+            
+            <!-- LEFT SIDE: Measurement scale with numbers -->
+            <line class="flux-measure" x1="4" y1="5" x2="4" y2="95" />
+            
+            <line class="flux-measure-tick" x1="2.5" y1="12" x2="5.5" y2="12" />
+            <text class="flux-measure-text" x="1" y="13">12</text>
+            
+            <line class="flux-measure-tick" x1="3" y1="20" x2="5" y2="20" />
+            <line class="flux-measure-tick" x1="3" y1="28" x2="5" y2="28" />
+            
+            <line class="flux-measure-tick" x1="2.5" y1="36" x2="5.5" y2="36" />
+            <text class="flux-measure-text" x="1" y="37">11</text>
+            
+            <line class="flux-measure-tick" x1="3" y1="44" x2="5" y2="44" />
+            <line class="flux-measure-tick" x1="3" y1="52" x2="5" y2="52" />
+            
+            <line class="flux-measure-tick" x1="2.5" y1="60" x2="5.5" y2="60" />
+            <text class="flux-measure-text" x="1" y="61">10</text>
+            
+            <line class="flux-measure-tick" x1="3" y1="68" x2="5" y2="68" />
+            <line class="flux-measure-tick" x1="3" y1="76" x2="5" y2="76" />
+            
+            <line class="flux-measure-tick" x1="2.5" y1="84" x2="5.5" y2="84" />
+            <text class="flux-measure-text" x="1" y="85">9</text>
+            
+            <line class="flux-measure-tick" x1="3" y1="92" x2="5" y2="92" />
+            <text class="flux-measure-text" x="1" y="98">8</text>
+            
+            <!-- DIAGONAL PARTICLE TRACKS -->
+            <line class="flux-track-main" x1="8" y1="0" x2="100" y2="78" />
+            <line class="flux-track-main" x1="12" y1="0" x2="100" y2="72" />
+            <line class="flux-track-main" x1="16" y1="0" x2="100" y2="66" />
+            <line class="flux-track-main" x1="20" y1="0" x2="100" y2="60" />
+            <line class="flux-track-main" x1="24" y1="0" x2="100" y2="54" />
+            <line class="flux-track-main" x1="28" y1="0" x2="100" y2="48" />
+            
+            <line class="flux-track-main" x1="0" y1="8" x2="88" y2="100" style="opacity: 0.06" />
+            <line class="flux-track-main" x1="0" y1="18" x2="78" y2="100" style="opacity: 0.06" />
+            <line class="flux-track-main" x1="0" y1="28" x2="68" y2="100" style="opacity: 0.05" />
+            
+            <!-- THE BENT TRACK -->
+            <path class="flux-track-bent" d="M70,2 L72,8 Q74,15 78,18 L95,28" />
+            <path class="flux-track-bent" d="M95,28 Q92,32 88,38" style="opacity: 0.08" />
+            
+            <!-- LARGE SPIRAL DECAY -->
+            <ellipse class="flux-spiral-large" cx="72" cy="62" rx="18" ry="12" transform="rotate(-15 72 62)" />
+            <ellipse class="flux-spiral-large" cx="72" cy="63" rx="14" ry="9" transform="rotate(-15 72 63)" />
+            <ellipse class="flux-spiral-large" cx="72" cy="64" rx="10" ry="6" transform="rotate(-15 72 64)" />
+            <ellipse class="flux-spiral-large" cx="72" cy="65" rx="6" ry="4" transform="rotate(-15 72 65)" />
+            
+            <ellipse class="flux-spiral-tight" cx="72" cy="66" rx="3.5" ry="2.5" transform="rotate(-15 72 66)" />
+            <ellipse class="flux-spiral-tight" cx="72" cy="66.5" rx="2" ry="1.5" transform="rotate(-15 72 66.5)" />
+            <ellipse class="flux-spiral-tight" cx="72" cy="67" rx="1" ry="0.7" transform="rotate(-15 72 67)" />
+            
+            <circle class="flux-dot" cx="72" cy="67" r="0.4" />
+            <circle class="flux-dot" cx="73" cy="67.5" r="0.3" />
+            <circle class="flux-dot" cx="71" cy="68" r="0.25" />
+            
+            <!-- SCATTERED DOTS -->
+            <circle class="flux-dot" cx="15" cy="8" r="0.3" />
+            <circle class="flux-dot" cx="88" cy="15" r="0.25" />
+            <circle class="flux-dot" cx="92" cy="22" r="0.2" />
+            <circle class="flux-dot" cx="45" cy="35" r="0.2" />
+            <circle class="flux-dot" cx="95" cy="42" r="0.3" />
+            <circle class="flux-dot" cx="12" cy="55" r="0.2" />
+            <circle class="flux-dot" cx="38" cy="78" r="0.25" />
+            <circle class="flux-dot" cx="55" cy="88" r="0.2" />
+            <circle class="flux-dot" cx="8" cy="92" r="0.3" />
+            <circle class="flux-dot" cx="85" cy="85" r="0.2" />
+            <circle class="flux-dot" cx="22" cy="42" r="0.15" />
+            <circle class="flux-dot" cx="65" cy="28" r="0.2" />
+            
+            <!-- FILM SCRATCHES -->
+            <line class="flux-scratch" x1="92" y1="0" x2="88" y2="25" />
+            <line class="flux-scratch" x1="95" y1="5" x2="94" y2="18" />
+            <line class="flux-scratch" x1="5" y1="85" x2="8" y2="100" />
+            <line class="flux-scratch" x1="48" y1="0" x2="52" y2="8" />
+            <line class="flux-scratch" x1="78" y1="92" x2="82" y2="100" />
+            
+        </svg>
+    </div>
+    
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="orbital-system">
+            <div class="orbit"></div>
+            <div class="orbit"></div>
+            <div class="orbit"></div>
+            <div class="orbit"></div>
+        </div>
+        
+        <div class="hero-geometry">
+            <svg viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="80" stroke="currentColor" fill="none" stroke-width="0.5"/>
+                <ellipse cx="100" cy="100" rx="80" ry="20" stroke="currentColor" fill="none" stroke-width="0.3"/>
+                <ellipse cx="100" cy="100" rx="80" ry="50" stroke="currentColor" fill="none" stroke-width="0.3"/>
+                <ellipse cx="100" cy="100" rx="80" ry="70" stroke="currentColor" fill="none" stroke-width="0.3"/>
+                <ellipse cx="100" cy="100" rx="20" ry="80" stroke="currentColor" fill="none" stroke-width="0.3"/>
+                <ellipse cx="100" cy="100" rx="50" ry="80" stroke="currentColor" fill="none" stroke-width="0.3"/>
+                <ellipse cx="100" cy="100" rx="70" ry="80" stroke="currentColor" fill="none" stroke-width="0.3"/>
+                <line x1="20" y1="100" x2="180" y2="100" stroke="currentColor" stroke-width="0.5"/>
+                <line x1="100" y1="20" x2="100" y2="180" stroke="currentColor" stroke-width="0.5"/>
+            </svg>
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">Inventing...</h1>
+            <p class="hero-subtitle">Systems Design · Natural Philosophy</p>
+            <div class="hero-line"></div>
+            <p class="hero-philosophy">
+                "Solve problems through experiments. Optimize for human health and environment. 
+                Across many fields."
+            </p>
+        </div>
+    </header>
+    
+    <!-- Systems Section -->
+    <section id="systems">
+        <div class="section-header">
+            <span class="section-number">01</span>
+            <h2 class="section-title">Systems</h2>
+            <div class="section-line"></div>
+        </div>
+        
+        <div class="systems-grid">
+            <div class="system-card fade-up">
+                <div class="system-icon">
+                    <svg viewBox="0 0 60 60">
+                        <rect x="10" y="20" width="40" height="35" stroke="currentColor"/>
+                        <line x1="10" y1="35" x2="50" y2="35" stroke="currentColor"/>
+                        <line x1="30" y1="20" x2="30" y2="55" stroke="currentColor"/>
+                        <circle cx="30" cy="10" r="5" stroke="currentColor"/>
+                        <line x1="30" y1="5" x2="30" y2="15" stroke="currentColor" stroke-dasharray="1,1"/>
+                    </svg>
+                </div>
+                <h3>Building Automation</h3>
+                <p>HVAC controls and BACnet/MSTP integration. Creating the nervous systems that allow structures to breathe, respond, and adapt to their inhabitants.</p>
+                <span class="system-tag">Controls · Integration · Efficiency</span>
+            </div>
+            
+            <div class="system-card fade-up">
+                <div class="system-icon">
+                    <svg viewBox="0 0 60 60">
+                        <path d="M5 30 Q15 10, 25 30 T45 30 T55 30" stroke="currentColor" fill="none"/>
+                        <circle cx="30" cy="30" r="20" stroke="currentColor" stroke-dasharray="2,2"/>
+                        <circle cx="30" cy="30" r="3" stroke="currentColor"/>
+                    </svg>
+                </div>
+                <h3>Simulation & Modeling</h3>
+                <p>MATLAB and Simulink system design. Test ideas in the digital realm before committing atoms. Control loops, transfer functions, state-space analysis.</p>
+                <span class="system-tag">MATLAB · Simulink · Analysis</span>
+            </div>
+            
+            <div class="system-card fade-up">
+                <div class="system-icon">
+                    <svg viewBox="0 0 60 60">
+                        <rect x="20" y="20" width="20" height="20" stroke="currentColor"/>
+                        <line x1="5" y1="30" x2="20" y2="30" stroke="currentColor"/>
+                        <line x1="40" y1="30" x2="55" y2="30" stroke="currentColor"/>
+                        <path d="M55 30 L55 50 L5 50 L5 30" stroke="currentColor" fill="none" stroke-dasharray="2,2"/>
+                        <polygon points="20,30 15,27 15,33" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h3>Controls Engineering</h3>
+                <p>PLC programming, sensor diagnostics, and feedback systems. Allen Bradley expertise. Making machines listen, think, and respond with precision.</p>
+                <span class="system-tag">PLC · Sensors · Feedback</span>
+            </div>
+            
+            <div class="system-card fade-up">
+                <div class="system-icon">
+                    <svg viewBox="0 0 60 60">
+                        <circle cx="15" cy="15" r="3" stroke="currentColor"/>
+                        <circle cx="45" cy="20" r="3" stroke="currentColor"/>
+                        <circle cx="30" cy="45" r="3" stroke="currentColor"/>
+                        <circle cx="10" cy="40" r="2" stroke="currentColor"/>
+                        <circle cx="50" cy="45" r="2" stroke="currentColor"/>
+                        <line x1="15" y1="15" x2="45" y2="20" stroke="currentColor" stroke-width="0.5"/>
+                        <line x1="45" y1="20" x2="30" y2="45" stroke="currentColor" stroke-width="0.5"/>
+                        <line x1="30" y1="45" x2="15" y2="15" stroke="currentColor" stroke-width="0.5"/>
+                        <line x1="10" y1="40" x2="30" y2="45" stroke="currentColor" stroke-width="0.3"/>
+                        <line x1="50" y1="45" x2="30" y2="45" stroke="currentColor" stroke-width="0.3"/>
+                    </svg>
+                </div>
+                <h3>Consulting</h3>
+                <p>Pattern recognition across disciplines. Biomimicry, energy systems, cross-field connections. Finding the elegant solution hiding in plain sight.</p>
+                <span class="system-tag">Analysis · Patterns · Solutions</span>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Philosophy Section -->
+    <section id="philosophy">
+        <div class="section-header">
+            <span class="section-number">02</span>
+            <h2 class="section-title">Philosophy</h2>
+            <div class="section-line"></div>
+        </div>
+        
+        <div class="philosophy-section">
+            <div class="philosophy-text fade-up">
+                <h3>Natural Philosophy</h3>
+                <p>
+                    I approach engineering the way the old Natural Philosophers approached science — 
+                    with <em>wonder</em> as the starting point and <em>understanding</em> as the goal.
+                </p>
+                <p>
+                    Systems should work <em>with</em> nature, not against it. The most elegant 
+                    solutions often already exist in the natural world, waiting to be recognized 
+                    and translated into mechanism.
+                </p>
+                <p>
+                    My calling is to <em>invent</em> — not for profit extraction, but for 
+                    mission-driven work that serves human health and environmental harmony.
+                </p>
+            </div>
+            
+            <div class="philosophy-divider"></div>
+            
+            <div class="philosophy-text fade-up">
+                <h3>Coordinates</h3>
+                <div class="coordinates">
+                    <div class="coordinate-item">
+                        <span class="coordinate-label">Background</span>
+                        <span class="coordinate-value">B.S. Electrical Engineering Technology</span>
+                    </div>
+                    <div class="coordinate-item">
+                        <span class="coordinate-label">Domain</span>
+                        <span class="coordinate-value">Controls · Automation · Energy</span>
+                    </div>
+                    <div class="coordinate-item">
+                        <span class="coordinate-label">Protocols</span>
+                        <span class="coordinate-value">BACnet · MSTP · Modbus</span>
+                    </div>
+                    <div class="coordinate-item">
+                        <span class="coordinate-label">Platforms</span>
+                        <span class="coordinate-value">Allen Bradley · MATLAB · FPGA</span>
+                    </div>
+                    <div class="coordinate-item">
+                        <span class="coordinate-label">Languages</span>
+                        <span class="coordinate-value">VHDL · Ladder Logic · Python</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="diagram-container fade-up">
+            <span class="diagram-label top">ZENITH</span>
+            <span class="diagram-label bottom">NADIR</span>
+            <span class="diagram-label left">HORIZON</span>
+            <span class="diagram-label right">MERIDIAN</span>
+            <div class="diagram-globe"></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         TUTORING SECTION
+         ═══════════════════════════════════════════════════════ -->
+    <section id="tutoring">
+        <div class="section-header">
+            <span class="section-number">03</span>
+            <h2 class="section-title">Tutoring</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="tutoring-layout">
+            <div class="tutoring-offer fade-up">
+                <h3>Mathematics, from the Ground Up</h3>
+                <p>
+                    I tutor <em>all mathematics</em> from foundational arithmetic through 
+                    <em>Differential Equations</em>. The approach is patient, methodical, 
+                    and built on understanding rather than memorization. If you can see 
+                    <em>why</em> a thing works, you will never need to be told <em>how</em> again.
+                </p>
+                <p>
+                    Your first consultation is <em>free</em>. Send me an email, tell me 
+                    where you are and where you need to be, and we will chart a course. 
+                    Rates apply for ongoing sessions.
+                </p>
+                <p>
+                    I answer my emails.
+                </p>
+
+                <div class="tutoring-cta">
+                    <div class="cta-label">Free Consultation</div>
+                    <a href="#" class="btn btn-primary email-link" data-subj="Tutoring%20Inquiry">
+                        <span class="btn-icon">✉</span> EMAIL ME
+                    </a>
+                    <p class="cta-note email-display">
+                        Loading...
+                    </p>
+                </div>
+            </div>
+
+            <div class="tutoring-divider"></div>
+
+            <div class="tutoring-offer fade-up">
+                <h3>Subjects Covered</h3>
+                <div class="subject-list">
+                    <div class="subject-item">Arithmetic & Pre-Algebra</div>
+                    <div class="subject-item">Algebra I & II</div>
+                    <div class="subject-item">Geometry</div>
+                    <div class="subject-item">Trigonometry</div>
+                    <div class="subject-item">Pre-Calculus</div>
+                    <div class="subject-item">Calculus I, II, & III</div>
+                    <div class="subject-item">Differential Equations</div>
+                </div>
+
+                <div class="coordinates" style="margin-top: 3rem;">
+                    <div class="coordinate-item">
+                        <span class="coordinate-label">Format</span>
+                        <span class="coordinate-value">Remote or In Person</span>
+                    </div>
+                    <div class="coordinate-item">
+                        <span class="coordinate-label">First Session</span>
+                        <span class="coordinate-value">Free Consultation</span>
+                    </div>
+                    <div class="coordinate-item">
+                        <span class="coordinate-label">Ongoing</span>
+                        <span class="coordinate-value">Rates Apply</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="connect" class="contact-section">
+        <h2 class="contact-question fade-up">What will you create?</h2>
+        <p class="contact-subtext fade-up">
+            Have a system that needs designing? A problem seeking its elegant solution? 
+            Book a tutoring session, or support the work and help fuel future inventions.
+        </p>
+        <div class="contact-buttons fade-up">
+            <a href="#" class="btn btn-primary email-link">
+                <span class="btn-icon">✉</span> TUTORING
+            </a>
+            <a href="https://cash.app/$inv3nting" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <span class="btn-icon">$</span> DONATE
+            </a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">Inventing...</div>
+        <p class="footer-text">Systems Design & Natural Philosophy</p>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+    /*
+    ══════════════════════════════════════════════════════════════
+    SCROLL REVEAL
+    ══════════════════════════════════════════════════════════════
+    */
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+    
+    document.querySelectorAll('.fade-up').forEach(el => {
+        observer.observe(el);
+    });
+    
+    /*
+    ══════════════════════════════════════════════════════════════
+    SMOOTH SCROLL WITH OFFSET
+    ══════════════════════════════════════════════════════════════
+    */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                const offset = 100;
+                const position = target.offsetTop - offset;
+                window.scrollTo({
+                    top: position,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    /*
+    ══════════════════════════════════════════════════════════════
+    CONSOLE MESSAGE
+    ══════════════════════════════════════════════════════════════
+    */
+    console.log(`
+    ╭─────────────────────────────────────╮
+    │                                     │
+    │   "Solve problems through           │
+    │    experiments."                    │
+    │                                     │
+    │   — Cloud's Creed                   │
+    │                                     │
+    ╰─────────────────────────────────────╯
+    `);
+    
+    /*
+    ══════════════════════════════════════════════════════════════
+    ELECTROMAGNETIC INDUCTION SIMULATOR
+    ══════════════════════════════════════════════════════════════
+    
+    Faraday's Law: ε = -dΦ/dt
+    For a conductor moving through a magnetic field:
+    ε = B × ℓ × v
+    
+    Where:
+    - ε = induced EMF (voltage)
+    - B = magnetic field strength (Tesla)
+    - ℓ = length of conductor (meters)
+    - v = velocity of conductor (m/s)
+    - Φ = magnetic flux = B × A
+    
+    The mouse represents a conductor moving through the page's
+    magnetic field. Faster movement = higher induced EMF.
+    ══════════════════════════════════════════════════════════════
+    */
+    
+    const EMF = {
+        B: 1.0,
+        length: 0.10,
+        maxVelocity: 50,
+        
+        lastX: 0,
+        lastY: 0,
+        lastTime: Date.now(),
+        velocity: 0,
+        emf: 0,
+        smoothedEmf: 0,
+        
+        elements: {
+            value: document.getElementById('emf-value'),
+            bar: document.getElementById('emf-bar'),
+            equation: document.getElementById('emf-equation'),
+            variables: document.getElementById('emf-variables'),
+            fluxPerimeter: document.querySelector('.flux-perimeter')
+        },
+        
+        calculateVelocity(x, y) {
+            const now = Date.now();
+            const dt = (now - this.lastTime) / 1000;
+            
+            if (dt > 0 && dt < 0.5) {
+                const dx = x - this.lastX;
+                const dy = y - this.lastY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                const pixelsPerMeter = 1000;
+                const distanceMeters = distance / pixelsPerMeter;
+                this.velocity = distanceMeters / dt;
+            } else {
+                this.velocity = 0;
+            }
+            
+            this.lastX = x;
+            this.lastY = y;
+            this.lastTime = now;
+        },
+        
+        calculateEMF() {
+            this.emf = this.B * this.length * this.velocity;
+            this.smoothedEmf = this.smoothedEmf * 0.7 + this.emf * 0.3;
+            return this.smoothedEmf;
+        },
+        
+        updateDisplay() {
+            const emf = this.calculateEMF();
+            const cappedEmf = Math.min(emf, 5);
+            const percentage = Math.min((cappedEmf / 1.5) * 100, 100);
+            
+            let level = 0;
+            if (emf < 0.01) level = 0;
+            else if (emf < 0.1) level = 1;
+            else if (emf < 0.3) level = 2;
+            else if (emf < 0.6) level = 3;
+            else if (emf < 1.0) level = 4;
+            else level = 5;
+            
+            this.elements.value.textContent = emf.toFixed(3) + ' V';
+            this.elements.value.className = 'emf-value level-' + level;
+            
+            this.elements.bar.style.width = percentage + '%';
+            this.elements.bar.className = 'emf-bar level-' + level;
+            
+            this.elements.equation.textContent = 
+                `\u03B5 = B\u00B7\u2113\u00B7v = ${emf.toFixed(3)} V`;
+            
+            this.elements.variables.textContent = 
+                `B=${this.B.toFixed(1)}T  \u2113=${this.length.toFixed(2)}m  v=${this.velocity.toFixed(2)}m/s`;
+            
+            if (emf > 0.01) {
+                this.elements.fluxPerimeter.classList.add('flux-active');
+            } else {
+                this.elements.fluxPerimeter.classList.remove('flux-active');
+            }
+        },
+        
+        init() {
+            document.addEventListener('mousemove', (e) => {
+                this.calculateVelocity(e.clientX, e.clientY);
+            });
+            
+            document.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) {
+                    this.calculateVelocity(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            });
+            
+            let lastScrollY = window.scrollY;
+            document.addEventListener('scroll', () => {
+                const scrollVelocity = Math.abs(window.scrollY - lastScrollY) / 10;
+                this.velocity = Math.max(this.velocity, scrollVelocity * 0.5);
+                lastScrollY = window.scrollY;
+            });
+            
+            setInterval(() => {
+                this.velocity *= 0.95;
+                if (this.velocity < 0.001) this.velocity = 0;
+            }, 50);
+            
+            setInterval(() => {
+                this.updateDisplay();
+            }, 33);
+            
+            console.log('⚡ Electromagnetic induction simulator initialized');
+            console.log('   Move your mouse to induce EMF in the conductor');
+        }
+    };
+    
+    EMF.init();
+
+    /*
+    ══════════════════════════════════════════════════════════════
+    EMAIL OBFUSCATION
+    ══════════════════════════════════════════════════════════════
+    Bots harvest plaintext mailto: links. This reconstructs the
+    address from character codes at runtime — invisible to any
+    crawler that does not execute JavaScript.
+    */
+    (function() {
+        var c = [73,110,118,101,110,116,105,110,103,115,111,109,101,116,104,105,110,103,106,100,99,64,103,109,97,105,108,46,99,111,109];
+        var addr = c.map(function(n) { return String.fromCharCode(n); }).join('');
+
+        // Populate all email links
+        document.querySelectorAll('.email-link').forEach(function(el) {
+            var subj = el.getAttribute('data-subj');
+            var href = 'mailto:' + addr;
+            if (subj) href += '?subject=' + subj;
+            el.setAttribute('href', href);
+        });
+
+        // Populate visible email display
+        document.querySelectorAll('.email-display').forEach(function(el) {
+            el.textContent = addr;
+        });
+    })();
+    </script>
+</body>
+</html>

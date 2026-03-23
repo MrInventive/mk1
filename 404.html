@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 | Inventing...</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: #0a0a08;
+            color: #e8dcc4;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        .code {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(4rem, 15vw, 10rem);
+            font-style: italic;
+            font-weight: 400;
+            color: #0a0a08;
+            -webkit-text-stroke: 1px #c4b69c;
+            opacity: 0.5;
+            line-height: 1;
+        }
+        .message {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #c4b69c;
+            margin: 2rem 0;
+            max-width: 400px;
+        }
+        a {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: #e8dcc4;
+            text-decoration: none;
+            border: 1px solid rgba(232, 220, 196, 0.3);
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        a:hover {
+            border-color: #e8dcc4;
+            background: rgba(10, 10, 8, 0.95);
+        }
+    </style>
+</head>
+<body>
+    <div class="code">404</div>
+    <p class="message">This coordinate does not exist in the known field.</p>
+    <a href="/">RETURN TO ORIGIN</a>
+</body>
+</html>
