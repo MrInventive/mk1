@@ -3,7 +3,7 @@
 <head>
     <!--
     ╔═══════════════════════════════════════════════════════════════╗
-    ║  CLOUD'S SERVICE SITE v2.2 (hardened)                        ║
+    ║  CLOUD'S SERVICE SITE v2.3 (portrait added)                   ║
     ║  Theme: Astronomical / Wireframe Globe / Natural Philosophy   ║
     ║  Inspired by: Celestial diagrams, orbital mechanics,          ║
     ║               stippled engravings, wireframe geometry         ║
@@ -34,12 +34,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
     
     <style>
-    /*
-    ══════════════════════════════════════════════════════════════
-    COLOR PALETTE - Derived from the stippled globe image
-    ══════════════════════════════════════════════════════════════
-    Warm cream/sepia tones against deep black
-    */
     :root {
         --cream: #e8dcc4;
         --cream-light: #f5efe3;
@@ -55,11 +49,6 @@
         --font-mono: 'JetBrains Mono', monospace;
     }
     
-    /*
-    ══════════════════════════════════════════════════════════════
-    RESET & BASE
-    ══════════════════════════════════════════════════════════════
-    */
     * {
         margin: 0;
         padding: 0;
@@ -80,12 +69,6 @@
         line-height: 1.7;
     }
     
-    /*
-    ══════════════════════════════════════════════════════════════
-    STIPPLED GRAIN TEXTURE OVERLAY
-    ══════════════════════════════════════════════════════════════
-    Heavy stippled grain like the wireframe globe engraving
-    */
     body::before {
         content: '';
         position: fixed;
@@ -99,7 +82,6 @@
         background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
     }
 
-    /* Secondary grain layer for depth */
     body::after {
         content: '';
         position: fixed;
@@ -114,11 +96,6 @@
         mix-blend-mode: overlay;
     }
     
-    /*
-    ══════════════════════════════════════════════════════════════
-    FLOATING SIDE NAVIGATION
-    ══════════════════════════════════════════════════════════════
-    */
     .side-nav {
         position: fixed;
         left: 2rem;
@@ -156,7 +133,6 @@
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     }
     
-    /* Tooltip label on hover */
     .side-nav-btn::after {
         content: attr(data-label);
         position: absolute;
@@ -176,7 +152,6 @@
         transform: translateX(0);
     }
     
-    /* Icons inside buttons */
     .side-nav-btn svg {
         width: 20px;
         height: 20px;
@@ -185,7 +160,6 @@
         fill: none;
     }
     
-    /* Equation symbols in nav buttons */
     .eq-symbol {
         font-family: 'Times New Roman', serif;
         font-size: 0.75rem;
@@ -193,11 +167,6 @@
         letter-spacing: 0;
     }
     
-    /*
-    ══════════════════════════════════════════════════════════════
-    EMF STATUS BAR - Ultra Compact Design
-    ══════════════════════════════════════════════════════════════
-    */
     .emf-status-bar {
         position: fixed;
         bottom: 1rem;
@@ -233,7 +202,6 @@
         transition: color 0.3s ease;
     }
     
-    /* Color states for EMF value */
     .emf-value.level-0 { color: #666; }
     .emf-value.level-1 { color: #e74c3c; }
     .emf-value.level-2 { color: #e67e22; }
@@ -274,7 +242,7 @@
     }
     
     .emf-variables {
-        display: none; /* Hidden for ultra-compact */
+        display: none;
     }
     
     @media (max-width: 768px) {
@@ -284,21 +252,10 @@
             width: 120px;
             padding: 0.3rem 0.4rem;
         }
-        
-        .emf-value {
-            font-size: 0.65rem;
-        }
-        
-        .emf-equation {
-            font-size: 0.5rem;
-        }
+        .emf-value { font-size: 0.65rem; }
+        .emf-equation { font-size: 0.5rem; }
     }
     
-    /*
-    ══════════════════════════════════════════════════════════════
-    FLUX LINES - Exact Bubble Chamber Replica
-    ══════════════════════════════════════════════════════════════
-    */
     .flux-perimeter {
         position: fixed;
         top: 0;
@@ -310,82 +267,18 @@
         overflow: hidden;
     }
     
-    .flux-svg {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-    }
+    .flux-svg { width: 100%; height: 100%; position: absolute; }
     
-    /* Measurement scale lines on left - exactly like the photo */
-    .flux-measure {
-        stroke: var(--cream);
-        stroke-width: 0.3;
-        opacity: 0.12;
-        transition: opacity 0.5s ease;
-    }
+    .flux-measure { stroke: var(--cream); stroke-width: 0.3; opacity: 0.12; transition: opacity 0.5s ease; }
+    .flux-measure-tick { stroke: var(--cream); stroke-width: 0.4; opacity: 0.15; transition: opacity 0.5s ease; }
+    .flux-measure-text { fill: var(--cream); font-family: var(--font-mono); font-size: 2.5px; opacity: 0.18; transition: opacity 0.5s ease; }
+    .flux-track-main { fill: none; stroke: var(--cream); stroke-width: 0.15; opacity: 0.1; transition: opacity 0.5s ease; }
+    .flux-track-bent { fill: none; stroke: var(--cream); stroke-width: 0.2; opacity: 0.12; transition: opacity 0.5s ease; }
+    .flux-spiral-large { fill: none; stroke: var(--cream); stroke-width: 0.15; opacity: 0.1; transition: opacity 0.5s ease; }
+    .flux-spiral-tight { fill: none; stroke: var(--cream); stroke-width: 0.12; opacity: 0.08; transition: opacity 0.5s ease; }
+    .flux-dot { fill: var(--cream); opacity: 0.12; transition: opacity 0.5s ease; }
+    .flux-scratch { stroke: var(--cream); stroke-width: 0.08; opacity: 0.05; transition: opacity 0.5s ease; }
     
-    .flux-measure-tick {
-        stroke: var(--cream);
-        stroke-width: 0.4;
-        opacity: 0.15;
-        transition: opacity 0.5s ease;
-    }
-    
-    .flux-measure-text {
-        fill: var(--cream);
-        font-family: var(--font-mono);
-        font-size: 2.5px;
-        opacity: 0.18;
-        transition: opacity 0.5s ease;
-    }
-    
-    /* Diagonal particle tracks */
-    .flux-track-main {
-        fill: none;
-        stroke: var(--cream);
-        stroke-width: 0.15;
-        opacity: 0.1;
-        transition: opacity 0.5s ease;
-    }
-    
-    .flux-track-bent {
-        fill: none;
-        stroke: var(--cream);
-        stroke-width: 0.2;
-        opacity: 0.12;
-        transition: opacity 0.5s ease;
-    }
-    
-    .flux-spiral-large {
-        fill: none;
-        stroke: var(--cream);
-        stroke-width: 0.15;
-        opacity: 0.1;
-        transition: opacity 0.5s ease;
-    }
-    
-    .flux-spiral-tight {
-        fill: none;
-        stroke: var(--cream);
-        stroke-width: 0.12;
-        opacity: 0.08;
-        transition: opacity 0.5s ease;
-    }
-    
-    .flux-dot {
-        fill: var(--cream);
-        opacity: 0.12;
-        transition: opacity 0.5s ease;
-    }
-    
-    .flux-scratch {
-        stroke: var(--cream);
-        stroke-width: 0.08;
-        opacity: 0.05;
-        transition: opacity 0.5s ease;
-    }
-    
-    /* Active state when mouse moves */
     .flux-active .flux-measure,
     .flux-active .flux-measure-tick { opacity: 0.25; }
     .flux-active .flux-measure-text { opacity: 0.35; }
@@ -397,26 +290,11 @@
     .flux-active .flux-scratch { opacity: 0.1; }
     
     @media (max-width: 768px) {
-        .side-nav {
-            left: 1rem;
-            gap: 0.8rem;
-        }
-        
-        .side-nav-btn {
-            width: 40px;
-            height: 40px;
-        }
-        
-        .side-nav-btn::after {
-            display: none;
-        }
+        .side-nav { left: 1rem; gap: 0.8rem; }
+        .side-nav-btn { width: 40px; height: 40px; }
+        .side-nav-btn::after { display: none; }
     }
     
-    /*
-    ══════════════════════════════════════════════════════════════
-    HERO SECTION
-    ══════════════════════════════════════════════════════════════
-    */
     .hero {
         min-height: 100vh;
         display: flex;
@@ -427,56 +305,73 @@
         overflow: hidden;
     }
     
-    .hero-geometry {
-        position: absolute;
-        width: 80vmin;
-        height: 80vmin;
-        opacity: 0.15;
-    }
+    .hero-geometry { position: absolute; width: 80vmin; height: 80vmin; opacity: 0.15; }
+    .hero-geometry svg { width: 100%; height: 100%; animation: slowRotate 120s linear infinite; }
     
-    .hero-geometry svg {
-        width: 100%;
-        height: 100%;
-        animation: slowRotate 120s linear infinite;
-    }
+    @keyframes slowRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     
-    @keyframes slowRotate {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
-    }
+    .orbital-system { position: absolute; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; }
     
-    .orbital-system {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-    
-    .orbit {
-        position: absolute;
-        border: 1px solid var(--line-color);
-        border-radius: 50%;
-        animation: orbitPulse 8s ease-in-out infinite;
-    }
-    
+    .orbit { position: absolute; border: 1px solid var(--line-color); border-radius: 50%; animation: orbitPulse 8s ease-in-out infinite; }
     .orbit:nth-child(1) { width: 30vmin; height: 30vmin; animation-delay: 0s; }
     .orbit:nth-child(2) { width: 50vmin; height: 50vmin; animation-delay: 1s; transform: rotate(30deg); }
     .orbit:nth-child(3) { width: 70vmin; height: 70vmin; animation-delay: 2s; transform: rotate(-15deg); }
     .orbit:nth-child(4) { width: 90vmin; height: 90vmin; animation-delay: 3s; border-style: dashed; }
     
-    @keyframes orbitPulse {
-        0%, 100% { opacity: 0.2; }
-        50% { opacity: 0.5; }
-    }
+    @keyframes orbitPulse { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.5; } }
     
-    .hero-content {
+    .hero-content { position: relative; z-index: 10; text-align: center; padding: 2rem; }
+
+    /* ── PORTRAIT BUBBLE ─────────────────────────────────────── */
+    .portrait-ring {
         position: relative;
-        z-index: 10;
-        text-align: center;
-        padding: 2rem;
+        width: 168px;
+        height: 168px;
+        margin: 0 auto 2.2rem;
     }
+    .portrait-ring::before {
+        content: '';
+        position: absolute;
+        inset: -14px;
+        border: 1px solid var(--line-color);
+        border-radius: 50%;
+    }
+    .portrait-ring::after {
+        content: '';
+        position: absolute;
+        inset: -28px;
+        border: 1px dashed var(--line-color);
+        border-radius: 50%;
+        opacity: 0.6;
+        animation: slowRotate 80s linear infinite;
+    }
+    .portrait-frame {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 1px solid var(--cream-dark);
+        padding: 4px;
+        background: var(--void);
+        box-shadow: 0 0 30px rgba(232, 220, 196, 0.08);
+    }
+    .portrait-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        display: block;
+        filter: sepia(0.35) contrast(1.05) brightness(0.95);
+    }
+    .portrait-caption {
+        margin-top: 0.9rem;
+        font-family: var(--font-mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.3em;
+        color: var(--sepia);
+        text-transform: uppercase;
+        text-align: center;
+    }
+    /* ────────────────────────────────────────────────────────── */
     
     .hero-title {
         font-family: var(--font-display);
@@ -497,12 +392,7 @@
         text-transform: uppercase;
     }
     
-    .hero-line {
-        width: 60px;
-        height: 1px;
-        background: var(--cream-dark);
-        margin: 2rem auto;
-    }
+    .hero-line { width: 60px; height: 1px; background: var(--cream-dark); margin: 2rem auto; }
     
     .hero-philosophy {
         font-family: var(--font-display);
@@ -513,24 +403,9 @@
         margin: 0 auto;
     }
     
-    /*
-    ══════════════════════════════════════════════════════════════
-    SECTION STYLING
-    ══════════════════════════════════════════════════════════════
-    */
-    section {
-        padding: 8rem 4rem;
-        max-width: 1400px;
-        margin: 0 auto;
-        position: relative;
-    }
+    section { padding: 8rem 4rem; max-width: 1400px; margin: 0 auto; position: relative; }
     
-    .section-header {
-        display: flex;
-        align-items: center;
-        gap: 2rem;
-        margin-bottom: 4rem;
-    }
+    .section-header { display: flex; align-items: center; gap: 2rem; margin-bottom: 4rem; }
     
     .section-number {
         font-family: var(--font-display);
@@ -540,35 +415,12 @@
         opacity: 0.5;
     }
     
-    .section-title {
-        font-family: var(--font-display);
-        font-size: 2.5rem;
-        font-weight: 400;
-        letter-spacing: 0.2em;
-    }
+    .section-title { font-family: var(--font-display); font-size: 2.5rem; font-weight: 400; letter-spacing: 0.2em; }
+    .section-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line-bright), transparent); }
     
-    .section-line {
-        flex: 1;
-        height: 1px;
-        background: linear-gradient(90deg, var(--line-bright), transparent);
-    }
+    .systems-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; }
     
-    /*
-    ══════════════════════════════════════════════════════════════
-    SYSTEMS GRID
-    ══════════════════════════════════════════════════════════════
-    */
-    .systems-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 3rem;
-    }
-    
-    @media (max-width: 900px) {
-        .systems-grid {
-            grid-template-columns: 1fr;
-        }
-    }
+    @media (max-width: 900px) { .systems-grid { grid-template-columns: 1fr; } }
     
     .system-card {
         position: relative;
@@ -586,20 +438,8 @@
         box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
     }
     
-    .system-icon {
-        width: 60px;
-        height: 60px;
-        margin-bottom: 1.5rem;
-        opacity: 0.7;
-    }
-    
-    .system-icon svg {
-        width: 100%;
-        height: 100%;
-        stroke: var(--cream);
-        stroke-width: 0.5;
-        fill: none;
-    }
+    .system-icon { width: 60px; height: 60px; margin-bottom: 1.5rem; opacity: 0.7; }
+    .system-icon svg { width: 100%; height: 100%; stroke: var(--cream); stroke-width: 0.5; fill: none; }
     
     .system-card h3 {
         font-family: var(--font-display);
@@ -610,11 +450,7 @@
         color: var(--cream);
     }
     
-    .system-card p {
-        color: var(--sepia);
-        font-size: 0.85rem;
-        line-height: 1.8;
-    }
+    .system-card p { color: var(--sepia); font-size: 0.85rem; line-height: 1.8; }
     
     .system-tag {
         display: inline-block;
@@ -626,31 +462,14 @@
         padding: 0.4rem 0.8rem;
     }
     
-    /*
-    ══════════════════════════════════════════════════════════════
-    ABOUT / PHILOSOPHY SECTION
-    ══════════════════════════════════════════════════════════════
-    */
-    .philosophy-section {
-        display: grid;
-        grid-template-columns: 1fr 1px 1fr;
-        gap: 4rem;
-        align-items: start;
-    }
+    .philosophy-section { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 4rem; align-items: start; }
     
     @media (max-width: 900px) {
-        .philosophy-section {
-            grid-template-columns: 1fr;
-        }
-        .philosophy-divider {
-            display: none;
-        }
+        .philosophy-section { grid-template-columns: 1fr; }
+        .philosophy-divider { display: none; }
     }
     
-    .philosophy-divider {
-        background: linear-gradient(to bottom, transparent, var(--cream-dark), transparent);
-        height: 100%;
-    }
+    .philosophy-divider { background: linear-gradient(to bottom, transparent, var(--cream-dark), transparent); height: 100%; }
     
     .philosophy-text h3 {
         font-family: var(--font-display);
@@ -661,20 +480,10 @@
         color: var(--cream);
     }
     
-    .philosophy-text p {
-        color: var(--sepia);
-        margin-bottom: 1.5rem;
-        font-size: 0.9rem;
-    }
+    .philosophy-text p { color: var(--sepia); margin-bottom: 1.5rem; font-size: 0.9rem; }
+    .philosophy-text em { color: var(--cream); font-style: normal; }
     
-    .philosophy-text em {
-        color: var(--cream);
-        font-style: normal;
-    }
-    
-    .coordinates {
-        margin-top: 3rem;
-    }
+    .coordinates { margin-top: 3rem; }
     
     .coordinate-item {
         display: flex;
@@ -685,35 +494,11 @@
         font-size: 0.8rem;
     }
     
-    .coordinate-item::before {
-        content: '◇';
-        color: var(--cream-dark);
-        font-size: 0.6rem;
-    }
+    .coordinate-item::before { content: '◇'; color: var(--cream-dark); font-size: 0.6rem; }
+    .coordinate-label { color: var(--sepia); min-width: 120px; }
+    .coordinate-value { color: var(--cream); letter-spacing: 0.1em; }
     
-    .coordinate-label {
-        color: var(--sepia);
-        min-width: 120px;
-    }
-    
-    .coordinate-value {
-        color: var(--cream);
-        letter-spacing: 0.1em;
-    }
-    
-    /*
-    ══════════════════════════════════════════════════════════════
-    ASTRONOMICAL DIAGRAM (decorative)
-    ══════════════════════════════════════════════════════════════
-    */
-    .diagram-container {
-        position: relative;
-        width: 100%;
-        height: 300px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+    .diagram-container { position: relative; width: 100%; height: 300px; display: flex; justify-content: center; align-items: center; }
     
     .diagram-globe {
         width: 200px;
@@ -724,17 +509,12 @@
         animation: gentlePulse 4s ease-in-out infinite;
     }
     
-    @keyframes gentlePulse {
-        0%, 100% { transform: scale(1); opacity: 0.6; }
-        50% { transform: scale(1.02); opacity: 0.8; }
-    }
+    @keyframes gentlePulse { 0%, 100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.02); opacity: 0.8; } }
     
     .diagram-globe::before {
         content: '';
         position: absolute;
-        top: 50%;
-        left: 0;
-        right: 0;
+        top: 50%; left: 0; right: 0;
         height: 1px;
         background: var(--line-color);
     }
@@ -742,51 +522,25 @@
     .diagram-globe::after {
         content: '';
         position: absolute;
-        left: 50%;
-        top: 0;
-        bottom: 0;
+        left: 50%; top: 0; bottom: 0;
         width: 1px;
         background: var(--line-color);
     }
     
-    .diagram-label {
-        position: absolute;
-        font-size: 0.6rem;
-        letter-spacing: 0.2em;
-        color: var(--sepia);
-        text-transform: uppercase;
-    }
-    
+    .diagram-label { position: absolute; font-size: 0.6rem; letter-spacing: 0.2em; color: var(--sepia); text-transform: uppercase; }
     .diagram-label.top { top: 20px; }
     .diagram-label.bottom { bottom: 20px; }
     .diagram-label.left { left: 20px; }
     .diagram-label.right { right: 20px; }
 
-    /*
-    ══════════════════════════════════════════════════════════════
-    TUTORING SECTION
-    ══════════════════════════════════════════════════════════════
-    */
-    .tutoring-layout {
-        display: grid;
-        grid-template-columns: 1fr 1px 1fr;
-        gap: 4rem;
-        align-items: start;
-    }
+    .tutoring-layout { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 4rem; align-items: start; }
 
     @media (max-width: 900px) {
-        .tutoring-layout {
-            grid-template-columns: 1fr;
-        }
-        .tutoring-divider {
-            display: none;
-        }
+        .tutoring-layout { grid-template-columns: 1fr; }
+        .tutoring-divider { display: none; }
     }
 
-    .tutoring-divider {
-        background: linear-gradient(to bottom, transparent, var(--cream-dark), transparent);
-        height: 100%;
-    }
+    .tutoring-divider { background: linear-gradient(to bottom, transparent, var(--cream-dark), transparent); height: 100%; }
 
     .tutoring-offer h3 {
         font-family: var(--font-display);
@@ -797,22 +551,10 @@
         color: var(--cream);
     }
 
-    .tutoring-offer p {
-        color: var(--sepia);
-        margin-bottom: 1.5rem;
-        font-size: 0.9rem;
-        line-height: 1.8;
-    }
+    .tutoring-offer p { color: var(--sepia); margin-bottom: 1.5rem; font-size: 0.9rem; line-height: 1.8; }
+    .tutoring-offer em { color: var(--cream); font-style: normal; }
 
-    .tutoring-offer em {
-        color: var(--cream);
-        font-style: normal;
-    }
-
-    /* Subject list styled as coordinates */
-    .subject-list {
-        margin-top: 2rem;
-    }
+    .subject-list { margin-top: 2rem; }
 
     .subject-item {
         display: flex;
@@ -834,6 +576,11 @@
         min-width: 16px;
         text-align: center;
     }
+
+    /* subject-item variant for rate/format badges */
+    .subject-item.badge { justify-content: space-between; }
+    .subject-item.badge .label { color: var(--sepia); }
+    .subject-item.badge .value { color: var(--cream); }
 
     .tutoring-cta {
         margin-top: 2.5rem;
@@ -858,55 +605,71 @@
         margin-bottom: 0.8rem;
     }
 
-    .tutoring-cta .cta-note {
-        font-size: 0.75rem;
-        color: var(--cream-dark);
-        margin-top: 1rem;
-        line-height: 1.6;
-    }
+    .tutoring-cta .cta-note { font-size: 0.75rem; color: var(--cream-dark); margin-top: 1rem; line-height: 1.6; }
 
-    /*
-    ══════════════════════════════════════════════════════════════
-    CONTACT SECTION
-    ══════════════════════════════════════════════════════════════
-    */
-    .contact-section {
-        text-align: center;
-        padding: 10rem 4rem;
-        position: relative;
+    /* ── mini math drill (games) ── */
+    .drill-box {
+        margin-top: 2.5rem;
+        padding: 2rem;
+        border: 1px solid var(--line-color);
+        border-radius: 12px;
+        transition: all 0.4s ease;
     }
+    .drill-box:hover {
+        border-color: var(--cream-dark);
+        background: rgba(10, 10, 8, 0.95);
+    }
+    .drill-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 0.6rem;
+        letter-spacing: 0.25em;
+        color: var(--sepia);
+        text-transform: uppercase;
+    }
+    .drill-head .score { color: var(--gold); }
+    #gameQ {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: 2rem;
+        color: var(--cream);
+        margin: 1.4rem 0;
+        min-height: 2.2rem;
+        text-align: center;
+    }
+    .drill-answers {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+        gap: 0.7rem;
+    }
+    .drill-answers button {
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        padding: 0.75rem 0.5rem;
+        background: transparent;
+        border: 1px solid var(--line-color);
+        color: var(--cream);
+        cursor: pointer;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+    }
+    .drill-answers button:hover { border-color: var(--cream-dark); background: rgba(232,220,196,0.06); }
+    .drill-foot { margin-top: 1.1rem; font-size: 0.7rem; color: var(--sepia); text-align: center; letter-spacing: 0.05em; }
+    
+    .contact-section { text-align: center; padding: 10rem 4rem; position: relative; }
     
     .contact-section::before {
         content: '';
         position: absolute;
-        top: 0;
-        left: 50%;
-        width: 1px;
-        height: 80px;
+        top: 0; left: 50%;
+        width: 1px; height: 80px;
         background: linear-gradient(to bottom, transparent, var(--cream-dark));
     }
     
-    .contact-question {
-        font-family: var(--font-display);
-        font-size: 2.5rem;
-        font-weight: 400;
-        letter-spacing: 0.1em;
-        margin-bottom: 1rem;
-    }
-    
-    .contact-subtext {
-        color: var(--sepia);
-        font-size: 0.85rem;
-        max-width: 500px;
-        margin: 0 auto 3rem;
-    }
-    
-    .contact-buttons {
-        display: flex;
-        justify-content: center;
-        gap: 2rem;
-        flex-wrap: wrap;
-    }
+    .contact-question { font-family: var(--font-display); font-size: 2.5rem; font-weight: 400; letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .contact-subtext { color: var(--sepia); font-size: 0.85rem; max-width: 500px; margin: 0 auto 3rem; }
+    .contact-buttons { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
     
     .btn {
         font-family: var(--font-mono);
@@ -920,124 +683,32 @@
         cursor: pointer;
     }
     
-    .btn-primary {
-        background: var(--cream);
-        color: var(--void);
-        border: none;
-    }
+    .btn-primary { background: var(--cream); color: var(--void); border: none; }
+    .btn-primary:hover { background: var(--cream-light); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(232, 220, 196, 0.2); }
+    .btn-secondary { background: transparent; color: var(--cream); border: 1px solid var(--cream-dark); }
+    .btn-secondary:hover { border-color: var(--cream); background: rgba(10, 10, 8, 0.95); }
+    .btn-icon { display: inline-block; margin-right: 0.5rem; font-style: normal; }
     
-    .btn-primary:hover {
-        background: var(--cream-light);
-        transform: translateY(-2px);
-        box-shadow: 0 10px 30px rgba(232, 220, 196, 0.2);
-    }
+    footer { text-align: center; padding: 4rem; border-top: 1px solid var(--line-color); }
+    .footer-logo { font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 0.4em; margin-bottom: 1rem; color: var(--cream-dark); }
+    .footer-text { font-size: 0.7rem; color: var(--sepia); letter-spacing: 0.1em; }
+    .footer-coords { font-size: 0.65rem; color: var(--cream-dark); margin-top: 1rem; letter-spacing: 0.15em; opacity: 0.6; }
     
-    .btn-secondary {
-        background: transparent;
-        color: var(--cream);
-        border: 1px solid var(--cream-dark);
-    }
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
     
-    .btn-secondary:hover {
-        border-color: var(--cream);
-        background: rgba(10, 10, 8, 0.95);
-    }
-
-    .btn-icon {
-        display: inline-block;
-        margin-right: 0.5rem;
-        font-style: normal;
-    }
-    
-    /*
-    ══════════════════════════════════════════════════════════════
-    FOOTER
-    ══════════════════════════════════════════════════════════════
-    */
-    footer {
-        text-align: center;
-        padding: 4rem;
-        border-top: 1px solid var(--line-color);
-    }
-    
-    .footer-logo {
-        font-family: var(--font-display);
-        font-size: 1.2rem;
-        letter-spacing: 0.4em;
-        margin-bottom: 1rem;
-        color: var(--cream-dark);
-    }
-    
-    .footer-text {
-        font-size: 0.7rem;
-        color: var(--sepia);
-        letter-spacing: 0.1em;
-    }
-    
-    .footer-coords {
-        font-size: 0.65rem;
-        color: var(--cream-dark);
-        margin-top: 1rem;
-        letter-spacing: 0.15em;
-        opacity: 0.6;
-    }
-    
-    /*
-    ══════════════════════════════════════════════════════════════
-    SCROLL ANIMATIONS
-    ══════════════════════════════════════════════════════════════
-    */
-    .fade-up {
-        opacity: 0;
-        transform: translateY(30px);
-        transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-    
-    .fade-up.visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
-    
-    /*
-    ══════════════════════════════════════════════════════════════
-    RESPONSIVE
-    ══════════════════════════════════════════════════════════════
-    */
     @media (max-width: 768px) {
-        nav {
-            padding: 1.5rem 2rem;
-            flex-direction: column;
-            gap: 1rem;
-        }
-        
-        .nav-links {
-            gap: 1.5rem;
-        }
-        
-        section {
-            padding: 4rem 2rem;
-        }
-        
-        .section-header {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 1rem;
-        }
-        
-        .section-line {
-            width: 60px;
-            flex: none;
-        }
-        
-        .hero-title {
-            letter-spacing: 0.2em;
-            margin-left: 0.2em;
-        }
+        nav { padding: 1.5rem 2rem; flex-direction: column; gap: 1rem; }
+        .nav-links { gap: 1.5rem; }
+        section { padding: 4rem 2rem; }
+        .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+        .section-line { width: 60px; flex: none; }
+        .hero-title { letter-spacing: 0.2em; margin-left: 0.2em; }
+        .portrait-ring { width: 130px; height: 130px; }
     }
     </style>
 </head>
 <body>
-    <!-- Floating Side Navigation with Maxwell/Faraday Symbols -->
     <nav class="side-nav">
         <a href="#hero" class="side-nav-btn" data-label="Home">
             <span class="eq-symbol">∇·E</span>
@@ -1056,7 +727,6 @@
         </a>
     </nav>
     
-    <!-- EMF Status Bar -->
     <div class="emf-status-bar">
         <div class="emf-header">
             <span class="emf-title">INDUCED EMF</span>
@@ -1075,68 +745,46 @@
         </div>
     </div>
     
-    <!-- Flux lines - Exact Bubble Chamber Replica -->
     <div class="flux-perimeter">
         <svg class="flux-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
-            
-            <!-- LEFT SIDE: Measurement scale with numbers -->
             <line class="flux-measure" x1="4" y1="5" x2="4" y2="95" />
-            
             <line class="flux-measure-tick" x1="2.5" y1="12" x2="5.5" y2="12" />
             <text class="flux-measure-text" x="1" y="13">12</text>
-            
             <line class="flux-measure-tick" x1="3" y1="20" x2="5" y2="20" />
             <line class="flux-measure-tick" x1="3" y1="28" x2="5" y2="28" />
-            
             <line class="flux-measure-tick" x1="2.5" y1="36" x2="5.5" y2="36" />
             <text class="flux-measure-text" x="1" y="37">11</text>
-            
             <line class="flux-measure-tick" x1="3" y1="44" x2="5" y2="44" />
             <line class="flux-measure-tick" x1="3" y1="52" x2="5" y2="52" />
-            
             <line class="flux-measure-tick" x1="2.5" y1="60" x2="5.5" y2="60" />
             <text class="flux-measure-text" x="1" y="61">10</text>
-            
             <line class="flux-measure-tick" x1="3" y1="68" x2="5" y2="68" />
             <line class="flux-measure-tick" x1="3" y1="76" x2="5" y2="76" />
-            
             <line class="flux-measure-tick" x1="2.5" y1="84" x2="5.5" y2="84" />
             <text class="flux-measure-text" x="1" y="85">9</text>
-            
             <line class="flux-measure-tick" x1="3" y1="92" x2="5" y2="92" />
             <text class="flux-measure-text" x="1" y="98">8</text>
-            
-            <!-- DIAGONAL PARTICLE TRACKS -->
             <line class="flux-track-main" x1="8" y1="0" x2="100" y2="78" />
             <line class="flux-track-main" x1="12" y1="0" x2="100" y2="72" />
             <line class="flux-track-main" x1="16" y1="0" x2="100" y2="66" />
             <line class="flux-track-main" x1="20" y1="0" x2="100" y2="60" />
             <line class="flux-track-main" x1="24" y1="0" x2="100" y2="54" />
             <line class="flux-track-main" x1="28" y1="0" x2="100" y2="48" />
-            
             <line class="flux-track-main" x1="0" y1="8" x2="88" y2="100" style="opacity: 0.06" />
             <line class="flux-track-main" x1="0" y1="18" x2="78" y2="100" style="opacity: 0.06" />
             <line class="flux-track-main" x1="0" y1="28" x2="68" y2="100" style="opacity: 0.05" />
-            
-            <!-- THE BENT TRACK -->
             <path class="flux-track-bent" d="M70,2 L72,8 Q74,15 78,18 L95,28" />
             <path class="flux-track-bent" d="M95,28 Q92,32 88,38" style="opacity: 0.08" />
-            
-            <!-- LARGE SPIRAL DECAY -->
             <ellipse class="flux-spiral-large" cx="72" cy="62" rx="18" ry="12" transform="rotate(-15 72 62)" />
             <ellipse class="flux-spiral-large" cx="72" cy="63" rx="14" ry="9" transform="rotate(-15 72 63)" />
             <ellipse class="flux-spiral-large" cx="72" cy="64" rx="10" ry="6" transform="rotate(-15 72 64)" />
             <ellipse class="flux-spiral-large" cx="72" cy="65" rx="6" ry="4" transform="rotate(-15 72 65)" />
-            
             <ellipse class="flux-spiral-tight" cx="72" cy="66" rx="3.5" ry="2.5" transform="rotate(-15 72 66)" />
             <ellipse class="flux-spiral-tight" cx="72" cy="66.5" rx="2" ry="1.5" transform="rotate(-15 72 66.5)" />
             <ellipse class="flux-spiral-tight" cx="72" cy="67" rx="1" ry="0.7" transform="rotate(-15 72 67)" />
-            
             <circle class="flux-dot" cx="72" cy="67" r="0.4" />
             <circle class="flux-dot" cx="73" cy="67.5" r="0.3" />
             <circle class="flux-dot" cx="71" cy="68" r="0.25" />
-            
-            <!-- SCATTERED DOTS -->
             <circle class="flux-dot" cx="15" cy="8" r="0.3" />
             <circle class="flux-dot" cx="88" cy="15" r="0.25" />
             <circle class="flux-dot" cx="92" cy="22" r="0.2" />
@@ -1149,18 +797,14 @@
             <circle class="flux-dot" cx="85" cy="85" r="0.2" />
             <circle class="flux-dot" cx="22" cy="42" r="0.15" />
             <circle class="flux-dot" cx="65" cy="28" r="0.2" />
-            
-            <!-- FILM SCRATCHES -->
             <line class="flux-scratch" x1="92" y1="0" x2="88" y2="25" />
             <line class="flux-scratch" x1="95" y1="5" x2="94" y2="18" />
             <line class="flux-scratch" x1="5" y1="85" x2="8" y2="100" />
             <line class="flux-scratch" x1="48" y1="0" x2="52" y2="8" />
             <line class="flux-scratch" x1="78" y1="92" x2="82" y2="100" />
-            
         </svg>
     </div>
     
-    <!-- Hero Section -->
     <header class="hero" id="hero">
         <div class="orbital-system">
             <div class="orbit"></div>
@@ -1184,6 +828,13 @@
         </div>
         
         <div class="hero-content">
+            <div class="portrait-ring fade-up visible">
+                <div class="portrait-frame">
+                    <img src="portrait.jpg" alt="Portrait">
+                </div>
+            </div>
+            <p class="portrait-caption">Natural Philosopher · Inventor</p>
+
             <h1 class="hero-title">Inventing...</h1>
             <p class="hero-subtitle">Systems Design · Natural Philosophy</p>
             <div class="hero-line"></div>
@@ -1194,7 +845,6 @@
         </div>
     </header>
     
-    <!-- Systems Section -->
     <section id="systems">
         <div class="section-header">
             <span class="section-number">01</span>
@@ -1268,7 +918,6 @@
         </div>
     </section>
     
-    <!-- Philosophy Section -->
     <section id="philosophy">
         <div class="section-header">
             <span class="section-number">02</span>
@@ -1332,9 +981,6 @@
         </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════
-         TUTORING SECTION
-         ═══════════════════════════════════════════════════════ -->
     <section id="tutoring">
         <div class="section-header">
             <span class="section-number">03</span>
@@ -1347,7 +993,7 @@
                 <h3>Mathematics, from the Ground Up</h3>
                 <p>
                     I tutor <em>all mathematics</em> from foundational arithmetic through 
-                    <em>Differential Equations</em>. The approach is patient, methodical, 
+                    <em>Trigonometry</em>. The approach is patient, methodical, 
                     and built on understanding rather than memorization. If you can see 
                     <em>why</em> a thing works, you will never need to be told <em>how</em> again.
                 </p>
@@ -1369,6 +1015,16 @@
                         Loading...
                     </p>
                 </div>
+
+                <div class="drill-box">
+                    <div class="drill-head">
+                        <span>Quick Drill</span>
+                        <span class="score">SCORE <span id="score">0</span></span>
+                    </div>
+                    <div id="gameQ">Press start</div>
+                    <div class="drill-answers" id="answers"></div>
+                    <div class="drill-foot" id="gameFoot">Tap an answer to begin. Difficulty rises as you go.</div>
+                </div>
             </div>
 
             <div class="tutoring-divider"></div>
@@ -1380,30 +1036,34 @@
                     <div class="subject-item">Algebra I & II</div>
                     <div class="subject-item">Geometry</div>
                     <div class="subject-item">Trigonometry</div>
-                    <div class="subject-item">Pre-Calculus</div>
-                    <div class="subject-item">Calculus I, II, & III</div>
-                    <div class="subject-item">Differential Equations</div>
                 </div>
 
                 <div class="coordinates" style="margin-top: 3rem;">
                     <div class="coordinate-item">
+                        <span class="coordinate-label">Rate</span>
+                        <span class="coordinate-value">$50 / hour</span>
+                    </div>
+                    <div class="coordinate-item">
                         <span class="coordinate-label">Format</span>
-                        <span class="coordinate-value">Remote or In Person</span>
+                        <span class="coordinate-value">Zoom · Discord</span>
+                    </div>
+                    <div class="coordinate-item">
+                        <span class="coordinate-label">Resources</span>
+                        <span class="coordinate-value">Free, included</span>
                     </div>
                     <div class="coordinate-item">
                         <span class="coordinate-label">First Session</span>
                         <span class="coordinate-value">Free Consultation</span>
                     </div>
                     <div class="coordinate-item">
-                        <span class="coordinate-label">Ongoing</span>
-                        <span class="coordinate-value">Rates Apply</span>
+                        <span class="coordinate-label">Community</span>
+                        <span class="coordinate-value">Discord: study halls · games, all ages</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
     
-    <!-- Contact Section -->
     <section id="connect" class="contact-section">
         <h2 class="contact-question fade-up">What will you create?</h2>
         <p class="contact-subtext fade-up">
@@ -1420,39 +1080,22 @@
         </div>
     </section>
     
-    <!-- Footer -->
     <footer>
         <div class="footer-logo">Inventing...</div>
         <p class="footer-text">Systems Design & Natural Philosophy</p>
     </footer>
     
-    <!-- JavaScript -->
     <script>
-    /*
-    ══════════════════════════════════════════════════════════════
-    SCROLL REVEAL
-    ══════════════════════════════════════════════════════════════
-    */
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
             }
         });
-    }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
     
-    document.querySelectorAll('.fade-up').forEach(el => {
-        observer.observe(el);
-    });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
     
-    /*
-    ══════════════════════════════════════════════════════════════
-    SMOOTH SCROLL WITH OFFSET
-    ══════════════════════════════════════════════════════════════
-    */
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             e.preventDefault();
@@ -1460,63 +1103,29 @@
             if (target) {
                 const offset = 100;
                 const position = target.offsetTop - offset;
-                window.scrollTo({
-                    top: position,
-                    behavior: 'smooth'
-                });
+                window.scrollTo({ top: position, behavior: 'smooth' });
             }
         });
     });
     
-    /*
-    ══════════════════════════════════════════════════════════════
-    CONSOLE MESSAGE
-    ══════════════════════════════════════════════════════════════
-    */
     console.log(`
     ╭─────────────────────────────────────╮
-    │                                     │
-    │   "Solve problems through           │
-    │    experiments."                    │
-    │                                     │
-    │   — Cloud's Creed                   │
-    │                                     │
+    │   "Solve problems through            │
+    │    experiments."                     │
+    │   — Cloud's Creed                    │
     ╰─────────────────────────────────────╯
     `);
-    
-    /*
-    ══════════════════════════════════════════════════════════════
-    ELECTROMAGNETIC INDUCTION SIMULATOR
-    ══════════════════════════════════════════════════════════════
-    
-    Faraday's Law: ε = -dΦ/dt
-    For a conductor moving through a magnetic field:
-    ε = B × ℓ × v
-    
-    Where:
-    - ε = induced EMF (voltage)
-    - B = magnetic field strength (Tesla)
-    - ℓ = length of conductor (meters)
-    - v = velocity of conductor (m/s)
-    - Φ = magnetic flux = B × A
-    
-    The mouse represents a conductor moving through the page's
-    magnetic field. Faster movement = higher induced EMF.
-    ══════════════════════════════════════════════════════════════
-    */
     
     const EMF = {
         B: 1.0,
         length: 0.10,
         maxVelocity: 50,
-        
         lastX: 0,
         lastY: 0,
         lastTime: Date.now(),
         velocity: 0,
         emf: 0,
         smoothedEmf: 0,
-        
         elements: {
             value: document.getElementById('emf-value'),
             bar: document.getElementById('emf-bar'),
@@ -1524,11 +1133,9 @@
             variables: document.getElementById('emf-variables'),
             fluxPerimeter: document.querySelector('.flux-perimeter')
         },
-        
         calculateVelocity(x, y) {
             const now = Date.now();
             const dt = (now - this.lastTime) / 1000;
-            
             if (dt > 0 && dt < 0.5) {
                 const dx = x - this.lastX;
                 const dy = y - this.lastY;
@@ -1539,23 +1146,19 @@
             } else {
                 this.velocity = 0;
             }
-            
             this.lastX = x;
             this.lastY = y;
             this.lastTime = now;
         },
-        
         calculateEMF() {
             this.emf = this.B * this.length * this.velocity;
             this.smoothedEmf = this.smoothedEmf * 0.7 + this.emf * 0.3;
             return this.smoothedEmf;
         },
-        
         updateDisplay() {
             const emf = this.calculateEMF();
             const cappedEmf = Math.min(emf, 5);
             const percentage = Math.min((cappedEmf / 1.5) * 100, 100);
-            
             let level = 0;
             if (emf < 0.01) level = 0;
             else if (emf < 0.1) level = 1;
@@ -1563,84 +1166,101 @@
             else if (emf < 0.6) level = 3;
             else if (emf < 1.0) level = 4;
             else level = 5;
-            
             this.elements.value.textContent = emf.toFixed(3) + ' V';
             this.elements.value.className = 'emf-value level-' + level;
-            
             this.elements.bar.style.width = percentage + '%';
             this.elements.bar.className = 'emf-bar level-' + level;
-            
-            this.elements.equation.textContent = 
-                `\u03B5 = B\u00B7\u2113\u00B7v = ${emf.toFixed(3)} V`;
-            
-            this.elements.variables.textContent = 
-                `B=${this.B.toFixed(1)}T  \u2113=${this.length.toFixed(2)}m  v=${this.velocity.toFixed(2)}m/s`;
-            
+            this.elements.equation.textContent = `\u03B5 = B\u00B7\u2113\u00B7v = ${emf.toFixed(3)} V`;
+            this.elements.variables.textContent = `B=${this.B.toFixed(1)}T  \u2113=${this.length.toFixed(2)}m  v=${this.velocity.toFixed(2)}m/s`;
             if (emf > 0.01) {
                 this.elements.fluxPerimeter.classList.add('flux-active');
             } else {
                 this.elements.fluxPerimeter.classList.remove('flux-active');
             }
         },
-        
         init() {
-            document.addEventListener('mousemove', (e) => {
-                this.calculateVelocity(e.clientX, e.clientY);
-            });
-            
+            document.addEventListener('mousemove', (e) => this.calculateVelocity(e.clientX, e.clientY));
             document.addEventListener('touchmove', (e) => {
-                if (e.touches.length > 0) {
-                    this.calculateVelocity(e.touches[0].clientX, e.touches[0].clientY);
-                }
+                if (e.touches.length > 0) this.calculateVelocity(e.touches[0].clientX, e.touches[0].clientY);
             });
-            
             let lastScrollY = window.scrollY;
             document.addEventListener('scroll', () => {
                 const scrollVelocity = Math.abs(window.scrollY - lastScrollY) / 10;
                 this.velocity = Math.max(this.velocity, scrollVelocity * 0.5);
                 lastScrollY = window.scrollY;
             });
-            
-            setInterval(() => {
-                this.velocity *= 0.95;
-                if (this.velocity < 0.001) this.velocity = 0;
-            }, 50);
-            
-            setInterval(() => {
-                this.updateDisplay();
-            }, 33);
-            
-            console.log('⚡ Electromagnetic induction simulator initialized');
-            console.log('   Move your mouse to induce EMF in the conductor');
+            setInterval(() => { this.velocity *= 0.95; if (this.velocity < 0.001) this.velocity = 0; }, 50);
+            setInterval(() => this.updateDisplay(), 33);
         }
     };
-    
     EMF.init();
 
-    /*
-    ══════════════════════════════════════════════════════════════
-    EMAIL OBFUSCATION
-    ══════════════════════════════════════════════════════════════
-    Bots harvest plaintext mailto: links. This reconstructs the
-    address from character codes at runtime — invisible to any
-    crawler that does not execute JavaScript.
-    */
     (function() {
         var c = [73,110,118,101,110,116,105,110,103,115,111,109,101,116,104,105,110,103,106,100,99,64,103,109,97,105,108,46,99,111,109];
         var addr = c.map(function(n) { return String.fromCharCode(n); }).join('');
-
-        // Populate all email links
         document.querySelectorAll('.email-link').forEach(function(el) {
             var subj = el.getAttribute('data-subj');
             var href = 'mailto:' + addr;
             if (subj) href += '?subject=' + subj;
             el.setAttribute('href', href);
         });
-
-        // Populate visible email display
         document.querySelectorAll('.email-display').forEach(function(el) {
             el.textContent = addr;
         });
+    })();
+
+    /* Quick math drill */
+    (function(){
+        const gameQ = document.getElementById('gameQ');
+        const answersEl = document.getElementById('answers');
+        const scoreEl = document.getElementById('score');
+        const gameFoot = document.getElementById('gameFoot');
+        let score = 0, difficulty = 1, current = null;
+
+        function genQuestion(){
+            const ops = ['+','-','×'];
+            const op = ops[Math.floor(Math.random()*Math.min(ops.length, 1+Math.floor(difficulty/2)))];
+            let a,b,answer,text;
+            const range = 6 + difficulty*3;
+            a = Math.floor(Math.random()*range)+1;
+            b = Math.floor(Math.random()*range)+1;
+            if(op==='+'){answer=a+b;}
+            if(op==='-'){ if(b>a){[a,b]=[b,a];} answer=a-b;}
+            if(op==='×'){ a=Math.floor(Math.random()*(6+difficulty))+1; b=Math.floor(Math.random()*(6+difficulty))+1; answer=a*b;}
+            text = `${a} ${op} ${b} = ?`;
+            current = answer;
+            gameQ.textContent = text;
+            const opts = new Set([answer]);
+            while(opts.size<4){
+                const delta = Math.floor(Math.random()*10)-5;
+                const fake = answer + (delta===0?1:delta);
+                if(fake>=0) opts.add(fake);
+            }
+            const arr = Array.from(opts).sort(()=>Math.random()-0.5);
+            answersEl.innerHTML = '';
+            arr.forEach(v=>{
+                const b = document.createElement('button');
+                b.textContent = v;
+                b.onclick = ()=>checkAnswer(v);
+                answersEl.appendChild(b);
+            });
+        }
+
+        function checkAnswer(v){
+            if(v===current){
+                score++;
+                difficulty = Math.min(difficulty+0.5, 10);
+                gameFoot.textContent = 'Correct. Difficulty rising.';
+                gameFoot.style.color = 'var(--gold)';
+            } else {
+                gameFoot.textContent = `Not quite — it was ${current}.`;
+                gameFoot.style.color = 'var(--sepia)';
+            }
+            scoreEl.textContent = score;
+            setTimeout(genQuestion, 550);
+        }
+
+        genQuestion();
     })();
     </script>
 </body>
